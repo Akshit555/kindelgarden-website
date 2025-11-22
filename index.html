@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete responsive glocery website design tutorial</title>
+
+   <!-- font awesome cdn link  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+   <!-- custom css file link  -->
+   <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+
+    <style>
+
+:root{
+  --red:#f53b57;
+}
+
+*{
+  margin:0; padding:0;
+  box-sizing: border-box;
+  font-family: cursive;
+  text-transform: capitalize;
+  text-decoration: none;
+  outline:none; border:none;
+  transition: all .2s ease-out;
+}
+
+*::selection{
+  background:var(--red);
+  color:#fff;
+}
+
+html{
+  font-size: 62.5%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+section{
+  min-height: 100vh;
+  padding:0 7%;
+  padding-top: 11rem;
+  padding-bottom: 9rem;
+}
+
+.background{
+  background:url(background.png) no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.btn{
+  display: inline-block;
+  margin-top: 1rem;
+  padding:.7rem 3rem;
+  border-radius: 5rem;
+  background:var(--red);
+  color:#fff;
+  font-size: 2rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+.btn:hover{
+  background:#333;
+}
+
+.up-and-down::before,
+.up-and-down::after{
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 10rem;
+  width:100%;
+  background-size: cover;
+}
+
+.up-and-down::before{
+  background:url(img-top.png) no-repeat;
+  top:-6rem;
+}
+
+.up-and-down::after{
+  background:url(img-down.png) no-repeat;
+  bottom:-6rem;
+}
+
+.heading{
+  text-align: center;
+  color:var(--red);
+  padding:1rem;
+  font-size: 3.5rem;
+}
+
+header{
+  position: fixed;
+  top:0; left: 0; right: 0;
+  background:url(header-bg.png) no-repeat;
+  background-size: cover;
+  background-position: bottom;
+  z-index: 10000;
+  padding:1.5rem 7%;
+  padding-bottom: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .logo{
+  font-size: 2.5rem;
+  color:#333;
+}
+
+header .logo i{
+  padding-right: .5rem;
+  color:var(--red);
+}
+
+header .navbar a{
+  font-size: 2rem;
+  margin-left: 2rem;
+  color:#333;
+}
+
+header .navbar a:hover{
+  color:var(--red);
+}
+
+#menu-bars{
+  font-size: 3rem;
+  border:.1rem solid #333;
+  color:#333;
+  padding:.5rem 1.5rem;
+  cursor: pointer;
+  border-radius: .5rem;
+  
+}
+
+.home{
+  display: flex;
+  align-items: center;
+}
+
+.home .content h1{
+  font-size: 5rem;
+  color:var(--red);
+}
+
+.home .content h3{
+  font-size: 3rem;
+  color:#333;
+}
+
+.home .content p{
+  font-size: 1.7rem;
+  color:#666;
+  padding:1rem 0;
+}
+
+.home .image img{
+  width:36vw;
+  position: relative;
+  top:-9rem;
+}
+
+.features{
+  display: flex;
+  position: relative;
+}
+
+.features .stick{
+  padding:0 2rem;
+}
+
+.features .box-container .title{
+  font-size: 3rem;
+  color:var(--red);
+  padding:2rem;
+}
+
+.features .box-container .box{
+  display: flex;
+  align-items: center;
+  padding:1rem 0;
+}
+
+.features .box-container .box img{
+  height: 6rem;
+  width:6rem;
+  margin:2.5rem;
+}
+
+.features .box-container .box .info h3{
+  font-size: 2.5rem;
+  color:#333;
+}
+
+.features .box-container .box .info p{
+  font-size: 1.7rem;
+  color:#666;
+}
+
+.features .box-container:first-child .box{
+  flex-flow:row-reverse;
+}
+
+.features .box-container:first-child{
+  text-align: right;
+}
+
+.about{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about .image img{
+  width:45vw;
+}
+
+.about .content h3{
+  font-size: 4rem;
+  color:var(--red);
+}
+
+.about .content p{
+  font-size: 1.7rem;
+  color:#666;
+  padding:1rem 0;
+}
+
+.services{
+  position: relative;
+}
+
+.services .box-container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.services .box-container .box{
+  overflow: hidden;
+  height: 23rem;
+  flex:1 1 30rem;
+  margin:1rem;
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+  position: relative;
+  cursor: pointer;
+}
+
+.services .box-container .box img{
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.services .box-container .box .info{
+  height: 100%;
+  width: 100%;
+  background:rgba(0,0,0,.7);
+  text-align: center;
+  position: absolute;
+  top:-100%; left: 0;
+  padding:2rem; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.services .box-container .box .info h3{
+  font-size: 3rem;
+  color:#fff;
+  transform: translateY(5rem);
+  opacity: 0;
+}
+
+.services .box-container .box:hover .info{
+  top:0%;
+}
+
+.services .box-container .box:hover .info h3{
+  transform: translateY(0rem);
+  opacity: 1;
+  transition-delay: .2s;
+}
+
+.teacher .box-container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.teacher .box-container .box{
+  flex:1 1 27rem;
+  padding:2rem 3rem;
+  margin:1rem;
+  box-shadow:  0 .5rem 1rem rgba(0,0,0,.1);
+  border:.1rem solid rgba(0,0,0,.3);
+  border-radius: 1rem;
+  text-align: center;
+  background:url(../images/card-bg1.png) no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.teacher .box-container .box img{
+  height:12rem;
+  width:12rem;
+  padding:1rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.teacher .box-container .box h3{
+  font-size: 2.5rem;
+  color:#333;
+}
+
+.teacher .box-container .box span{
+  font-size: 1.7rem;
+  color:var(--red);
+}
+
+.teacher .box-container .box .share{
+  padding: 1rem 0;
+}
+
+.teacher .box-container .box .share a{
+  height: 4.5rem;
+  width:4.5rem;
+  line-height: 4.5rem;
+  border-radius: 50%;
+  border:.1rem solid #333;
+  color:#333;
+  font-size: 1.7rem;
+  margin:.2rem;
+}
+
+.teacher .box-container .box .share a:hover{
+  background:var(--red);
+  color:#fff;
+  border-color: var(--red);
+}
+
+.teacher .box-container .box p{
+  color:#666;
+  font-size: 1.4rem;
+}
+
+.pricing{
+  position: relative;
+}
+
+.pricing .box-container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pricing .box-container .box{
+  flex:1 1 35rem;
+  margin:1rem;
+  padding:4rem 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+  border:.1rem solid rgba(0,0,0,.3);
+  text-align: center;
+  background-size: cover !important;
+  background-position: center !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing .box-container .box h3{
+  font-size: 4rem;
+  color:#333;
+}
+
+.pricing .box-container .box .price{
+  font-size: 5.5rem;
+  color:var(--red);
+}
+
+.pricing .box-container .box .price span{
+  font-size: 2.5rem;
+}
+
+.pricing .box-container .box p{
+  font-size:1.7rem;
+  padding:1rem 0;
+  color:#666;
+}
+
+.pricing .box-container .box .choise{
+  position: absolute;
+  top:0; right:-5rem;
+  background:var(--red);
+  color:#fff;
+  font-size: 2rem;
+  padding:.6rem 5.5rem;
+  transform: rotate(45deg);
+}
+
+.contact{
+  display: flex;
+  align-items: center;
+}
+
+.contact .image img{
+  width:25vw;
+}
+
+.contact .row{
+  display: flex;
+  align-items: flex-end;
+}
+
+.contact .row .contact-info{
+  padding:2rem;
+}
+
+.contact .row .contact-form{
+  padding:2rem;
+}
+
+.contact .row .btn{
+  cursor: pointer;
+}
+
+.contact .row .contact-info .box{
+  padding: 1rem 0;
+}
+
+.contact .row .contact-info .box .title{
+  padding:1rem 0;
+  font-size: 3rem;
+  color:#333;
+}
+
+.contact .row .contact-info .box p{
+  font-size: 1.7rem;
+  padding:.5rem 0;
+  color:#666;
+}
+
+.contact .row .contact-info .box p i{
+  padding-right: .5rem;
+  color:var(--red);
+}
+
+.contact .row .contact-info .box a{
+  height: 4.5rem;
+  width:4.5rem;
+  line-height: 4.5rem;
+  border-radius: 50%;
+  border:.1rem solid #333;
+  color:#333;
+  font-size: 1.7rem;
+  margin:.2rem;
+  text-align: center;
+}
+
+.contact .row .contact-info .box a:hover{
+  background:var(--red);
+  border-color: var(--red);
+  color:#fff;
+}
+
+.contact .row .contact-info .box form input[type="email"]{
+  padding:1rem 1.5rem;
+  font-size: 1.5rem;
+  color:#666;
+  text-transform: none;
+  border-radius: 5rem;
+  border:.1rem solid rgba(0,0,0,.3);
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+.contact .row .contact-form h3{
+  font-size: 3rem;
+  color:#333;
+  padding-bottom: 1rem;
+}
+
+.contact .row .contact-form .box{
+  width:100%;
+  border-radius: 5rem;
+  padding:1rem 1.5rem;
+  font-size: 1.7rem;
+  color:#666;
+  margin:1rem 0;
+  border:.1rem solid rgba(0,0,0,.3);
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+  text-transform: none;
+}
+
+.contact .row .contact-form .message{
+  border-radius: 2rem;
+  height: 15rem;
+  resize: none;
+}
+
+.footer{
+  position: relative;
+  text-align: center;
+  padding:2.5rem 1.5rem;
+  font-size: 2rem;
+  color:#666;
+}
+
+.footer span{
+  color:var(--red);
+}
+
+.footer::before{
+  content:'';
+  position: absolute;
+  top:-8rem; left: 50%;
+  transform: translateX(-50%);
+  background:url(../images/img-top.png) no-repeat;
+  background-size: cover;
+  height: 8rem;
+  width:100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width:1200px){
+
+html{
+  font-size: 55%;
+}
+
+header{
+  padding:1.5rem 3%;
+  padding-bottom: 6rem;
+}
+
+section{
+  padding:0 3%;
+  padding-top: 11rem;
+  padding-bottom: 9rem;
+}
+
+}
+
+@media (max-width:768px){
+
+#menu-bars{
+  display: block;
+}
+
+header .navbar{
+  position: absolute;
+  top:70%; left: 0; right: 0;
+  height: calc(100vh - 70%);
+  border-top: .2rem solid #333;
+  background:url(../images/card-bg1.png) no-repeat;
+  background-size: cover;
+  background-position: center;
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
+
+header .navbar.nav-toggle{
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+header .navbar a{
+  font-size: 2.5rem;
+  margin:2rem 0;
+  display: block;
+  text-align: center;
+}
+
+.home .image img{
+  display: none;
+}
+
+.home .content{
+  text-align: center;
+}
+
+.home .content h1{
+  font-size: 3.5rem;
+}
+
+.home .content h3{
+  font-size: 2.5rem;
+}
+
+.home .content p{
+  font-size: 1.5rem;
+}
+
+.features{
+  flex-flow: column;
+}
+
+.features .stick{
+  display: none;
+}
+
+.about .image img{
+  display: none;
+}
+
+.about .content{
+  text-align: center;
+}
+
+.contact .image img{
+  display: none;
+}
+
+.contact .row{
+  flex-flow:column;
+  align-items: flex-start;
+}
+
+}
+
+@media (max-width:450px){
+
+html{
+  font-size: 50%;
+}
+
+.features .box-container,
+.features .box-container:first-child{
+  text-align: center;
+}
+
+.features .box-container .box,
+.features .box-container:first-child .box{
+  flex-flow: column;
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </style>
+    
+<!-- header section starts  -->
+
+<header>
+
+    <a href="#" class="logo"><i class="fas fa-child"></i>kidzies</a>
+
+    <div id="menu-bars" class="fas fa-bars"></div>
+
+    <nav class="navbar">
+        <a href="#home">home</a>
+        <a href="#features">features</a>
+        <a href="#about">about</a>
+        <a href="#services">services</a>
+        <a href="#teacher">teacher</a>
+        <a href="#pricing">pricing</a>
+        <a href="#contact">contact</a>
+    </nav>
+
+</header>
+
+<!-- header section ends -->
+
+<!-- home section starts  -->
+
+<section class="home background" id="home">
+
+    <div class="content">
+        <h1>welcome to kidzies</h1>
+        <h3>making education more fun.</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempore accusamus eum, dolore officiis facilis fugiat sint. Animi unde blanditiis, ab quibusdam illum minus exercitationem dolore expedita asperiores odit, consectetur iusto.</p>
+        <a href="#" class="btn">learn more</a>
+    </div>
+
+    <div class="image">
+        <img src="home-img.png" alt="">
+    </div>
+
+</section>
+
+<!-- home section ends -->
+
+<!-- features section starts  -->
+
+<section class="features up-and-down" id="features">
+
+    <div class="box-container">
+
+        <h3 class="title">why childrens love us</h3>
+
+        <div class="box">
+            <img src="left-icon1.png" alt="">
+            <div class="info">
+                <h3>funny conversations</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, dolor!</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="left-icon2.png" alt="">
+            <div class="info">
+                <h3>Many activities</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, dolor!</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="left-icon3.png" alt="">
+            <div class="info">
+                <h3>fun non-stop</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, dolor!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <img class="stick" src="stick.png" alt="">
+
+    <div class="box-container">
+
+        <h3 class="title">why parents choose us</h3>
+
+        <div class="box">
+            <img src="right-icon1.png" alt="">
+            <div class="info">
+                <h3>Continuous monitoring</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, dolor!</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="right-icon2.png" alt="">
+            <div class="info">
+                <h3>Professionalism teachers</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, dolor!</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="right-icon3.png" alt="">
+            <div class="info">
+                <h3>Developed programs</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, dolor!</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- features section ends -->
+
+<!-- about section starts  -->
+
+<section class="about background" id="about">
+
+    <div class="image">
+        <img src="about-img.png" alt="">
+    </div>
+
+    <div class="content">
+        <h3>a word about us</h3>
+        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Impedit nisi quod consequuntur dolor molestiae magnam magni veritatis? Tenetur optio excepturi harum eius quaerat labore cumque dolorem dignissimos alias. Perspiciatis, expedita.</p>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Fugit minima odio est unde nesciunt necessitatibus, fugiat laboriosam quidem magni? Maxime?</p>
+        <a href="#" class="btn">learn more</a>
+    </div>
+
+</section>
+
+<!-- about section ends -->
+
+<!-- services section starts  -->
+
+<section class="services up-and-down" id="services">
+
+    <h1 class="heading"> what we teach your childrens </h1>
+
+    <div class="box-container">
+
+        <div class="box">
+            <img src="s1.jpg" alt="">
+            <div class="info">
+                <h3>words and letters teaching</h3>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="s2.jpg" alt="">
+            <div class="info">
+                <h3>clay and crafting</h3>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="s3.jpg" alt="">
+            <div class="info">
+                <h3>drawing classes</h3>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="s4.jpg" alt="">
+            <div class="info">
+                <h3>english classes</h3>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="s5.jpg" alt="">
+            <div class="info">
+                <h3>playground for childrens</h3>
+            </div>
+        </div>
+
+        <div class="box">
+            <img src="s6.jpg" alt="">
+            <div class="info">
+                <h3>sports events</h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- services section ends -->
+
+<!-- teacher section starts  -->
+
+<section class="teacher background" id="teacher">
+
+    <h1 class="heading">our amazing teachers</h1>
+
+    <div class="box-container">
+
+        <div class="box">
+            <img src="teacher-1.png" alt="">
+            <h3>john deo</h3>
+            <span>teacher</span>
+            <div class="share">
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" class="fab fa-instagram"></a>
+                <a href="#" class="fab fa-linkedin"></a>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias, molestiae ab soluta iste delectus facilis beatae earum reiciendis repellat, consequuntur sequi dolorem error, labore dolores ullam distinctio illo. Voluptas, molestias?</p>
+        </div>
+
+        <div class="box">
+            <img src="teacher-2.png" alt="">
+            <h3>john deo</h3>
+            <span>teacher</span>
+            <div class="share">
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" class="fab fa-instagram"></a>
+                <a href="#" class="fab fa-linkedin"></a>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias, molestiae ab soluta iste delectus facilis beatae earum reiciendis repellat, consequuntur sequi dolorem error, labore dolores ullam distinctio illo. Voluptas, molestias?</p>
+        </div>
+
+        <div class="box">
+            <img src="teacher-3.png" alt="">
+            <h3>john deo</h3>
+            <span>teacher</span>
+            <div class="share">
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" class="fab fa-instagram"></a>
+                <a href="#" class="fab fa-linkedin"></a>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias, molestiae ab soluta iste delectus facilis beatae earum reiciendis repellat, consequuntur sequi dolorem error, labore dolores ullam distinctio illo. Voluptas, molestias?</p>
+        </div>
+
+        <div class="box">
+            <img src="teacher-4.png" alt="">
+            <h3>john deo</h3>
+            <span>teacher</span>
+            <div class="share">
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" class="fab fa-instagram"></a>
+                <a href="#" class="fab fa-linkedin"></a>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias, molestiae ab soluta iste delectus facilis beatae earum reiciendis repellat, consequuntur sequi dolorem error, labore dolores ullam distinctio illo. Voluptas, molestias?</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- teacher section ends -->
+
+<!-- pricing section starts  -->
+
+<section class="pricing up-and-down" id="pricing">
+
+    <h1 class="heading">our pricing plans</h1>
+
+    <div class="box-container">
+
+        <div class="box" style="background: url(card-bg1.png) no-repeat;">
+            <h3>weekly</h3>
+            <div class="price"><span>$</span>20</div>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem magnam rem harum, nostrum facilis labore excepturi dignissimos? Voluptatibus facere beatae quam quasi! Vero fugit molestias officiis quam, corrupti earum aliquid?</p>
+            <a href="#" class="btn">select plan</a>
+        </div>
+
+        <div class="box" style="background: url(card-bg2.png) no-repeat;">
+            <span class="choise">best <br> choise</span>
+            <h3>monthly</h3>
+            <div class="price"><span>$</span>50</div>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem magnam rem harum, nostrum facilis labore excepturi dignissimos? Voluptatibus facere beatae quam quasi! Vero fugit molestias officiis quam, corrupti earum aliquid?</p>
+            <a href="#" class="btn">select plan</a>
+        </div>
+
+        <div class="box" style="background: url(card-bg3.png) no-repeat;">
+            <h3>yearly</h3>
+            <div class="price"><span>$</span>250</div>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem magnam rem harum, nostrum facilis labore excepturi dignissimos? Voluptatibus facere beatae quam quasi! Vero fugit molestias officiis quam, corrupti earum aliquid?</p>
+            <a href="#" class="btn">select plan</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- pricing section ends -->
+
+<!-- contact section starts  -->
+
+<section class="contact background" id="contact">
+
+    <div class="row">
+
+        <div class="contact-info">
+
+            <div class="box">
+                <h3 class="title">contact details</h3>
+                <p> <i class="fas fa-map-marker-alt"></i> mumbai, india - 400104. </p>
+                <p> <i class="fas fa-envelope"></i> example@gmail.com </p>
+                <p> <i class="fas fa-phone"></i> +123-456-7890 </p>
+            </div>
+
+            <div class="box">
+                <h3 class="title">follow us</h3>
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" class="fab fa-instagram"></a>
+                <a href="#" class="fab fa-linkedin"></a>
+            </div>
+
+            <div class="box">
+                <h3 class="title">newsletter</h3>
+               <form action="">
+                   <input type="email" placeholder="enter your email">
+                   <input type="submit" class="btn" value="send">
+               </form>
+            </div>
+
+        </div>
+
+        <form action="" class="contact-form">
+
+            <h3>contact us</h3>
+
+            <input type="text" placeholder="name" class="box">
+            <input type="email" placeholder="email" class="box">
+            <input type="number" placeholder="number" class="box">
+            <textarea placeholder="message" class="box message" name="" id="" cols="30" rows="10"></textarea>
+
+            <input type="submit"  class="btn" value="send message">
+
+        </form>
+
+    </div>
+
+    <div class="image">
+        <img src="contact-img.png" alt="">
+    </div>
+
+</section>
+
+<!-- contact section ends -->
+
+<!-- footer section  -->
+
+<div class="footer">
+    created by <span> mr. web designer </span> | all rights reserved!
+</div>
+
+
+
+
+
+
+
+
+<script>
+
+
+let menu = document.querySelector('#menu-bars');
+let navbar = document.querySelector('.navbar');
+
+menu.addEventListener('click', () =>{
+    menu.classList.toggle('fa-times');
+    navbar.classList.toggle('nav-toggle');
+});
+
+window.onscroll = () =>{
+    menu.classList.remove('fa-times');
+    navbar.classList.remove('nav-toggle');
+}
+
+
+</script>
+
+
+</body>
+</html>
